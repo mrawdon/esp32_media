@@ -1,0 +1,43 @@
+{
+  "idf.openOcdConfigs": [
+    "board/esp32s3-builtin.cfg"
+  ],
+  "idf.customExtraVars": {
+    "IDF_TARGET": "esp32s3"
+  },
+  "clangd.path": "C:\\Users\\mrawd\\.espressif\\tools\\esp-clang\\esp-19.1.2_20250312\\esp-clang\\bin\\clangd.exe",
+  "clangd.arguments": [
+    "--background-index",
+    "--query-driver=C:\\Users\\mrawd\\.espressif\\tools\\xtensa-esp-elf\\esp-14.2.0_20241119\\xtensa-esp-elf\\bin\\xtensa-esp32s3-elf-gcc.exe",
+    "--compile-commands-dir=c:\\git\\ESP32-S3-Touch-LCD-1.85C-Demo\\ESP-IDF\\ESP32-S3-Touch-LCD-1.85C-Test\\build"
+  ],
+  "idf.portWin": "COM5",
+  "idf.flashType": "UART",
+  "files.associations": {
+    "lv_demo_widgets.h": "c",
+    "lvgl.h": "c",
+    "st77916.h": "c",
+    "format": "c",
+    "initializer_list": "c",
+    "vector": "c",
+    "xstring": "c",
+    "xutility": "c",
+    "lv_demos.h": "c",
+    "wireless.h": "c",
+    "istream": "c",
+    "utility": "cpp",
+    "ui.h": "c",
+    "atomic": "c",
+    "chrono": "c",
+    "system_error": "c",
+    "xlocale": "c",
+    "list": "c",
+    "iterator": "c",
+    "ui_helpers.h": "c",
+    "player_ui.h": "c",
+    "string.h": "c",
+    "time.h": "c",
+    "queue": "c",
+    "stack": "c"
+  }
+}
