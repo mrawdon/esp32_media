@@ -3,7 +3,6 @@ idf_component_register(
                               "./main.c" 
                               "./EXIO/TCA9554PWR.c"
                               "./Audio_Driver/PCM5101.c" 
-                              "./MIC_Driver/MIC_Speech.c" 
                               "./LCD_Driver/esp_lcd_st77916/esp_lcd_st77916.c" 
                               "./LCD_Driver/ST77916.c"
                               "./Touch_Driver/esp_lcd_touch/esp_lcd_touch.c"        
@@ -36,7 +35,6 @@ idf_component_register(
 
                          INCLUDE_DIRS 
                               "./Audio_Driver" 
-                              "./MIC_Driver" 
                               "./LCD_Driver/esp_lcd_st77916" 
                               "./LCD_Driver" 
                               "./Touch_Driver/esp_lcd_touch"     
