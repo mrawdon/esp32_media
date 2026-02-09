@@ -12,6 +12,8 @@ struct Album* albums = NULL;
 struct Track* tracks = NULL;
 struct Author* selected_author = NULL;
 struct Album* selected_album = NULL;
+int selected_album_id = -1;
+int selected_author_id = -1;
 
 int num_authors = 0;
 int num_albums = 0;
@@ -21,11 +23,14 @@ int num_tracks = 0;
 static void author_clicked(lv_event_t * e)
 {
     selected_author = lv_event_get_user_data(e);
+    selected_author_id = selected_author->id;
     ESP_LOGI(TAG, "Tile clicked %s",selected_author->name);
     lv_obj_clean(lv_scr_act());   
     load_albums();
     if (num_albums == 1){
-        selected_album=&(albums[0]);
+        selected_album=albums;
+        ESP_LOGI(TAG, "Loading single album %d",selected_album->id);
+        selected_album_id=selected_album->id;
         load_tracks();
         start_player();
     }else{
@@ -41,6 +46,7 @@ static void _author_cleared()
     num_albums=0;
     albums=NULL;
     selected_album=NULL;
+    selected_album_id=-1;
     lv_obj_clean(lv_scr_act()); 
     show_authors_page(); 
 }
@@ -50,7 +56,7 @@ static void author_cleared(lv_event_t * e)
     _author_cleared();
 }
 
-void track_cleared()
+void album_cleared()
 {
     num_tracks=0;
     tracks=NULL;
@@ -68,6 +74,7 @@ static void album_clicked(lv_event_t * e)
 {
     selected_album = lv_event_get_user_data(e);
     ESP_LOGI(TAG, "Tile clicked %s",selected_album->title);
+    selected_album_id=selected_album->id;
     lv_obj_clean(lv_scr_act());   
     load_tracks();
     start_player();
@@ -76,7 +83,7 @@ static void album_clicked(lv_event_t * e)
 
 
 void load_tracks(){
-    if(selected_album == NULL){
+    if(selected_album_id == -1){
         ESP_LOGI(TAG, "No Selected album");    
         return;
     }
@@ -88,7 +95,7 @@ void load_tracks(){
         return; // Indicate an error
     }
     int num_lines=0;
-    char line[100+6+6+6];
+    char line[150+6+6+6];
     char* n;
     while (true) {
         n=fgets(line, sizeof(line), fp);
@@ -106,7 +113,7 @@ void load_tracks(){
     }
     fseek(fp, 0, 0);
     
-    ESP_LOGI(TAG, "Called malloc");
+    ESP_LOGI(TAG, "Called malloc %d",num_lines);
     tracks = malloc(num_lines * sizeof(struct Track));
     ESP_LOGI(TAG, "Done malloc");
 
@@ -119,18 +126,18 @@ void load_tracks(){
         }
         
         char* albumId = strtok (line,"~");
+        int albumIdInt=atoi(albumId);
         
-        
-        if(atoi(albumId) == selected_album->id){
+        if(albumIdInt == selected_album_id){
             char* duration = strtok (NULL,"~");
             char* sortIndex=strtok (NULL,"~");
             char* file=strtok (NULL,"~");
-            ESP_LOGI(TAG, "Checking t thumb_str",file);
+            ESP_LOGI(TAG, "Adding track f %s",file);
             if(file == NULL || strlen(file) == 0){
                 continue;
             }
             strcpy(tracks[num_tracks].file, file);
-            tracks[num_tracks].albumId=selected_album->id;
+            tracks[num_tracks].albumId=selected_album_id;
             tracks[num_tracks].duration=atoi(duration);
             tracks[num_tracks].sortIndex=atoi(sortIndex);
 
@@ -201,7 +208,7 @@ void load_albums(){
             albums[num_albums].artistId=selected_author->id;
             albums[num_albums].id=atoi(id);
             albums[num_albums].thumb_id=atoi(thumbId);
-
+            ESP_LOGI(TAG, "Added album id %d",albums[num_albums].id);
             num_albums++;
         }
     }
@@ -303,25 +310,18 @@ lv_obj_t * init_page(){
 
     return panel;
 }
-
+int SCROLL_PANEL_WIDTH=210;
 lv_obj_t * scroll_panel(lv_obj_t * parent){
     static lv_style_t style;
     lv_style_init(&style);
     lv_style_set_border_width(&style, 0);
 
     lv_obj_t * container = lv_obj_create(parent);
-    lv_obj_set_size(container, 210, 350);
+    lv_obj_set_size(container, SCROLL_PANEL_WIDTH, 350);
     lv_obj_clear_flag(container, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_style(container, &style, 0);
 
     return container;
-}
-
-bool backlight_on=true;
-static void toggle_backlight(lv_event_t * e){
-    backlight_on=!backlight_on;
-    
-    Set_Backlight(backlight_on? 60 :0);
 }
 
 
@@ -336,34 +336,36 @@ void show_authors_page(){
     lv_style_init(&label_style);
     lv_style_set_text_font(&label_style, &lv_font_montserrat_20 );
 
-    lv_obj_t * off_btn = lv_btn_create(lv_scr_act());
-    lv_obj_add_style(off_btn, &btn_style, 0);
-    lv_obj_add_event_cb(off_btn, toggle_backlight, LV_EVENT_CLICKED, NULL);
-    lv_obj_set_size(off_btn,71,71);
-    lv_obj_align(off_btn, LV_ALIGN_CENTER, 0, -130);
-    lv_obj_set_style_radius(off_btn, 35, LV_PART_MAIN| LV_STATE_DEFAULT);
-
-
-
-    lv_obj_t *  label = lv_label_create(off_btn);
-    lv_obj_add_style(label, &label_style, 0);
-    lv_label_set_text(label, LV_SYMBOL_POWER);
-    lv_obj_center(label);
-    
+    int scroll_position=-1;
     for (int i =0; i< num_authors; i++) {
         lv_obj_t * container = scroll_panel(panel);
         
         image_tile(container,authors[i].name,authors[i].thumb_id,author_clicked, (void*)&authors[i]);
+        if(selected_author_id == authors[i].id){
+            scroll_position = SCROLL_PANEL_WIDTH * i;
+        }
+    }
+     if(scroll_position > 0){
+        lv_obj_scroll_to_x(panel,scroll_position, false);
     }
 }
 
 void show_albums_page(){
     lv_obj_t * panel = init_page();
    
+    int scroll_position=-1;
     for (int i =0; i< num_albums; i++) {
         lv_obj_t * container = scroll_panel(panel);
+        if(selected_album_id == albums[i].id){
+            scroll_position = SCROLL_PANEL_WIDTH * i;
+        }
         image_tile(container,albums[i].title,albums[i].thumb_id,album_clicked, (void*)&albums[i]);
     }
+
+    if(scroll_position > 0){
+        lv_obj_scroll_to_x(panel,scroll_position, false);
+    }
+    
 
     static lv_style_t btn_style;
     lv_style_init(&btn_style);
@@ -385,7 +387,6 @@ void show_albums_page(){
     lv_obj_add_style(label, &label_style, 0);
     lv_label_set_text(label, LV_SYMBOL_NEW_LINE);
     lv_obj_center(label);
-    
 }
 
 

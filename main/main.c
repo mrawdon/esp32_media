@@ -7,23 +7,74 @@
 #include "lv_example_get_started.h"
 #include "BAT_Driver.h"
 #include "PCM5101.h"
-#include "MIC_Speech.h"
 #include "main_ui.h"
+
+#define BUTTON_PIN 0
+
+static const char *TAG = "MAIN";
+
+const float BATT_MAX_VOLTS = 4.2;
+const float BATT_MIN_VOLTS = 3.2;
+const int LONG_BTN_PRESS_DURATION=2000000;
+
+
+bool m_backlight_on=true;
+static void toggle_backlight(){
+    m_backlight_on=!m_backlight_on;
+    
+    Set_Backlight(m_backlight_on? 60 :0);
+}
+
 
 void Driver_Loop(void *parameter)
 {
     Wireless_Init();
     //WIFI_CONNECT("zosephina","eatspoop");
+    int last_button_state=1;
+    int prev_battery_percentage=0;
+    int btn_press_start=0;
     while(1)
     {
         PCF85063_Loop();
-        BAT_Get_Volts();
+        
+        
+        int level = gpio_get_level(BUTTON_PIN);
+        if(level != last_button_state ){
+            if (level == 0) {
+                btn_press_start=esp_timer_get_time();
+            } else {
+                int btn_press_duration=esp_timer_get_time()-btn_press_start;
+                if (btn_press_duration > LONG_BTN_PRESS_DURATION){
+                    ESP_LOGI(TAG,"Long button Press duration %i!",btn_press_duration);
+                }else{
+                    ESP_LOGI(TAG,"Regular button Press duration %i!",btn_press_duration);
+                }
+                toggle_backlight();
+                
+            }
+            last_button_state = level;
+        }
+        float bat_voltage = BAT_Get_Volts();
+        int battery_percentage = round(((bat_voltage - BATT_MIN_VOLTS) / (BATT_MAX_VOLTS - BATT_MIN_VOLTS)) * 20.0)*5;
+        if (battery_percentage >100 ){
+            battery_percentage = 100;
+        }else if (battery_percentage < 0 ) {
+            battery_percentage = 0;
+        }
+
+        if(prev_battery_percentage != battery_percentage){
+            ESP_LOGI(TAG,"prev_battery_percentage is %i",battery_percentage);
+        }
+        prev_battery_percentage=battery_percentage;
+        
+
         vTaskDelay(pdMS_TO_TICKS(100));
     }
     vTaskDelete(NULL);
 }
 void Driver_Init(void)
 {
+
     Flash_Searching();
     BAT_Init();
     I2C_Init();
@@ -40,6 +91,18 @@ void Driver_Init(void)
 }
 void app_main(void)
 {
+    
+    // Configure GPIO
+    gpio_config_t io_conf = {
+        .pin_bit_mask = (1ULL << BUTTON_PIN), // Select GPIO 0
+        .mode = GPIO_MODE_INPUT,               // Set as input
+        .pull_up_en = GPIO_PULLUP_ENABLE,     // Enable internal pull-up
+        .pull_down_en = GPIO_PULLDOWN_DISABLE, // Disable pull-down
+        .intr_type = GPIO_INTR_DISABLE        // Disable interrupts
+    };
+
+    gpio_config(&io_conf);
+
     Driver_Init();
 
     SD_Init();

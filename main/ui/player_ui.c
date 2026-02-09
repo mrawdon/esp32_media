@@ -159,17 +159,11 @@ static void exit_player(lv_event_t * e){
     lv_timer_pause(ui_update_timer);
     lv_timer_pause(next_track_timer);
     
-    track_cleared();
+    album_cleared();
 }
 
-bool backlight_on=true;
-static void toggle_backlight(lv_event_t * e){
-    backlight_on=!backlight_on;
-    
-    Set_Backlight(backlight_on? 60 :0);
-}
 
-int DEFAULT_VOLUME=60;
+int DEFAULT_VOLUME=10;
 void start_player(){
     
     
@@ -190,7 +184,7 @@ void start_player(){
         lv_label_set_text(album_label, selected_album->title);
         lv_obj_center(album_label);
 
-        lv_obj_add_event_cb(ui_Bottom, toggle_backlight, LV_EVENT_LONG_PRESSED, NULL);
+        
 
     }
     static lv_style_t btn_style;

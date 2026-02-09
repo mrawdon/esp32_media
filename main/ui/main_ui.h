@@ -54,7 +54,7 @@ struct Track{
     int albumId;
     int duration;
     int sortIndex;
-    char file[100];
+    char file[150];
 };
 
 extern struct Author* authors;
@@ -67,7 +67,7 @@ extern int num_authors;
 extern int num_albums;
 extern int num_tracks;
 
-void track_cleared();
+void album_cleared();
 void main_ui_init(void);
 void show_authors_page();
 void load_authors();
