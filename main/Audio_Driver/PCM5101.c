@@ -117,7 +117,7 @@ void Audio_Init(void)
 void Play_Music(const char* directory, const char* fileName)
 {  
     Music_pause();
-    const int maxPathLength = 150; 
+    const int maxPathLength = 153; 
     char filePath[maxPathLength];
     if (strcmp(directory, "/") == 0) {                                               
         snprintf(filePath, maxPathLength, "%s%s", directory, fileName);   
