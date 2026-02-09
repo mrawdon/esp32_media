@@ -17,12 +17,6 @@ dependencies:
       path: C:\git\ESP32-S3-Touch-LCD-1.85C-Demo\ESP-IDF\ESP32-S3-Touch-LCD-1.85C-Test\components\espressif__esp-dsp
       type: local
     version: 1.4.12
-  espressif/esp-sr:
-    dependencies: []
-    source:
-      path: C:\git\ESP32-S3-Touch-LCD-1.85C-Demo\ESP-IDF\ESP32-S3-Touch-LCD-1.85C-Test\components\espressif__esp-sr
-      type: local
-    version: 1.9.4
   idf:
     source:
       type: idf
@@ -37,9 +31,8 @@ direct_dependencies:
 - chmorgan/esp-audio-player
 - chmorgan/esp-libhelix-mp3
 - espressif/esp-dsp
-- espressif/esp-sr
 - idf
 - lvgl/lvgl
-manifest_hash: bfd712c1bbe40a43339ac7b51b0ebc10ccfcee99cd574ab9e26662d2ddbcf7c8
+manifest_hash: 08166f9a122d79ab3e93a884daa5da79e4e6cffcd1ba096e8d2f3bb1b62084a2
 target: esp32s3
 version: 2.0.0
