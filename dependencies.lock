@@ -22,17 +22,18 @@ dependencies:
       type: idf
     version: 5.5.0
   lvgl/lvgl:
+    component_hash: 17e68bfd21f0edf4c3ee838e2273da840bf3930e5dbc3bfa6c1190c3aed41f9f
     dependencies: []
     source:
-      path: C:\git\ESP32-S3-Touch-LCD-1.85C-Demo\ESP-IDF\ESP32-S3-Touch-LCD-1.85C-Test\components\lvgl__lvgl
-      type: local
-    version: 8.3.11
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 9.4.0
 direct_dependencies:
 - chmorgan/esp-audio-player
 - chmorgan/esp-libhelix-mp3
 - espressif/esp-dsp
 - idf
 - lvgl/lvgl
-manifest_hash: 08166f9a122d79ab3e93a884daa5da79e4e6cffcd1ba096e8d2f3bb1b62084a2
+manifest_hash: 653e54708fa75c6414a25caca8bc81f6eb32a96851aa825079f079a7a2783f67
 target: esp32s3
 version: 2.0.0

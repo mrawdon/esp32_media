@@ -7,11 +7,11 @@
 
 static const char *TAG = "UI";
 
-struct Author* authors = NULL;
-struct Album* albums = NULL;
-struct Track* tracks = NULL;
-struct Author* selected_author = NULL;
-struct Album* selected_album = NULL;
+struct Author *authors = NULL;
+struct Album *albums = NULL;
+struct Track *tracks = NULL;
+struct Author *selected_author = NULL;
+struct Album *selected_album = NULL;
 int selected_album_id = -1;
 int selected_author_id = -1;
 
@@ -19,127 +19,137 @@ int num_authors = 0;
 int num_albums = 0;
 int num_tracks = 0;
 
-
-static void author_clicked(lv_event_t * e)
+static void author_clicked(lv_event_t *e)
 {
     selected_author = lv_event_get_user_data(e);
     selected_author_id = selected_author->id;
-    ESP_LOGI(TAG, "Tile clicked %s",selected_author->name);
-    lv_obj_clean(lv_scr_act());   
+    ESP_LOGI(TAG, "Tile clicked %s", selected_author->name);
+    lv_obj_clean(lv_scr_act());
     load_albums();
-    if (num_albums == 1){
-        selected_album=albums;
-        ESP_LOGI(TAG, "Loading single album %d",selected_album->id);
-        selected_album_id=selected_album->id;
+    if (num_albums == 1)
+    {
+        selected_album = albums;
+        ESP_LOGI(TAG, "Loading single album %d", selected_album->id);
+        selected_album_id = selected_album->id;
         load_tracks();
         start_player();
-    }else{
+    }
+    else
+    {
         show_albums_page();
-    }   
+    }
 }
-
-
-
 
 static void _author_cleared()
 {
-    num_albums=0;
-    albums=NULL;
-    selected_album=NULL;
-    selected_album_id=-1;
-    lv_obj_clean(lv_scr_act()); 
-    show_authors_page(); 
+    num_albums = 0;
+    albums = NULL;
+    selected_album = NULL;
+    selected_album_id = -1;
+    lv_obj_clean(lv_scr_act());
+    show_authors_page();
 }
 
-static void author_cleared(lv_event_t * e)
+static void author_cleared(lv_event_t *e)
 {
     _author_cleared();
 }
 
 void album_cleared()
 {
-    num_tracks=0;
-    tracks=NULL;
-    
-    lv_obj_clean(lv_scr_act()); 
-    if(num_albums == 1 ){
+    num_tracks = 0;
+    tracks = NULL;
+
+    lv_obj_clean(lv_scr_act());
+    if (num_albums == 1)
+    {
         _author_cleared();
-    }else{
-        show_albums_page(); 
     }
-    
+    else
+    {
+        show_albums_page();
+    }
 }
 
-static void album_clicked(lv_event_t * e)
+static void album_clicked(lv_event_t *e)
 {
     selected_album = lv_event_get_user_data(e);
-    ESP_LOGI(TAG, "Tile clicked %s",selected_album->title);
-    selected_album_id=selected_album->id;
-    lv_obj_clean(lv_scr_act());   
+    ESP_LOGI(TAG, "Tile clicked %s", selected_album->title);
+    selected_album_id = selected_album->id;
+    lv_obj_clean(lv_scr_act());
     load_tracks();
     start_player();
-
 }
 
-
-void load_tracks(){
-    if(selected_album_id == -1){
-        ESP_LOGI(TAG, "No Selected album");    
+void load_tracks()
+{
+    if (selected_album_id == -1)
+    {
+        ESP_LOGI(TAG, "No Selected album");
         return;
     }
     ESP_LOGI(TAG, "Load tracks CSV");
 
     FILE *fp = fopen("/sdcard/tracks.csv", "r"); // Open the MP3 file in binary mode
-    if (fp == NULL) {
+    if (fp == NULL)
+    {
         ESP_LOGI(TAG, "Unable to open file");
         return; // Indicate an error
     }
-    int num_lines=0;
-    char line[150+6+6+6];
-    char* n;
-    while (true) {
-        n=fgets(line, sizeof(line), fp);
-        if(n == NULL){
+    int num_lines = 0;
+    char line[150 + 6 + 6 + 6];
+    char *n;
+    while (true)
+    {
+        n = fgets(line, sizeof(line), fp);
+        if (n == NULL)
+        {
             break;
         }
-        
-        char* albumId=strtok (line,"~");
-        if(albumId == NULL || strlen(albumId) == 0){
+
+        char *albumId = strtok(line, "~");
+        if (albumId == NULL || strlen(albumId) == 0)
+        {
             continue;
         }
-        if(atoi(albumId) == selected_album->id){
+        if (atoi(albumId) == selected_album->id)
+        {
             num_lines++;
-        }        
+        }
     }
     fseek(fp, 0, 0);
-    
-    ESP_LOGI(TAG, "Called malloc %d",num_lines);
+
+    ESP_LOGI(TAG, "Called malloc %d", num_lines);
     tracks = malloc(num_lines * sizeof(struct Track));
     ESP_LOGI(TAG, "Done malloc");
 
     num_tracks = 0;
-    while (true) {
-        n=fgets(line, sizeof(line), fp);
-        
-        if(n == NULL){
+    while (true)
+    {
+        n = fgets(line, sizeof(line), fp);
+
+        if (n == NULL)
+        {
             break;
         }
-        
-        char* albumId = strtok (line,"~");
-        int albumIdInt=atoi(albumId);
-        
-        if(albumIdInt == selected_album_id){
-            char* duration = strtok (NULL,"~");
-            char* sortIndex=strtok (NULL,"~");
-            char* file=strtok (NULL,"~");
-            ESP_LOGI(TAG, "Adding track f %s",file);
-            if(file == NULL || strlen(file) == 0){
+
+        char *albumId = strtok(line, "~");
+        int albumIdInt = atoi(albumId);
+
+        if (albumIdInt == selected_album_id)
+        {
+            char *duration = strtok(NULL, "~");
+            char *sortIndex = strtok(NULL, "~");
+            char *file = strtok(NULL, "~");
+            ESP_LOGI(TAG, "Adding track f %s", file);
+            if (file == NULL || strlen(file) == 0)
+            {
                 continue;
             }
             strcpy(tracks[num_tracks].file, file);
-            tracks[num_tracks].albumId=selected_album_id;
-            tracks[num_tracks].duration=atoi(duration);
-            tracks[num_tracks].sortIndex=atoi(sortIndex);
+            tracks[num_tracks].albumId = selected_album_id;
+            tracks[num_tracks].duration = atoi(duration);
+            tracks[num_tracks].sortIndex = atoi(sortIndex);
 
             num_tracks++;
         }
@@ -148,67 +158,76 @@ void load_tracks(){
     fclose(fp);
 }
 
-void load_albums(){
-    if(selected_author == NULL){
-        ESP_LOGI(TAG, "No Selected author");    
+void load_albums()
+{
+    if (selected_author == NULL)
+    {
+        ESP_LOGI(TAG, "No Selected author");
         return;
     }
     ESP_LOGI(TAG, "Load albums CSV");
 
     FILE *fp = fopen("/sdcard/albums.csv", "r"); // Open the MP3 file in binary mode
-    if (fp == NULL) {
+    if (fp == NULL)
+    {
         ESP_LOGI(TAG, "Unable to open file");
         return; // Indicate an error
     }
-    int num_lines=0;
-    char line[200+6+6+6];
-    char* n;
-    while (true) {
-        n=fgets(line, sizeof(line), fp);
-        if(n == NULL){
+    int num_lines = 0;
+    char line[200 + 6 + 6 + 6];
+    char *n;
+    while (true)
+    {
+        n = fgets(line, sizeof(line), fp);
+        if (n == NULL)
+        {
             break;
         }
-        
-        char* artistId=strtok (line,"~");
-         if(artistId == NULL || strlen(artistId) == 0){
+
+        char *artistId = strtok(line, "~");
+        if (artistId == NULL || strlen(artistId) == 0)
+        {
             continue;
         }
-        if(atoi(artistId) == selected_author->id){
+        if (atoi(artistId) == selected_author->id)
+        {
             num_lines++;
-        }        
+        }
     }
     fseek(fp, 0, 0);
-    
-    ESP_LOGI(TAG, "Called malloc for albums %d",num_lines);
+
+    ESP_LOGI(TAG, "Called malloc for albums %d", num_lines);
     albums = malloc(num_lines * sizeof(struct Album));
     ESP_LOGI(TAG, "Done malloc");
 
     num_albums = 0;
-    while (true) {
-        n=fgets(line, sizeof(line), fp);
-        
-        if(n == NULL){
+    while (true)
+    {
+        n = fgets(line, sizeof(line), fp);
+
+        if (n == NULL)
+        {
             break;
         }
-        
-        char* artistId=strtok (line,"~");
-        char* title = strtok (NULL,"~");
-        char* id = strtok (NULL,"~");
-        
-        
-        if(atoi(artistId) == selected_author->id){
-            char* thumbId=strtok (NULL,"~");
-            ESP_LOGI(TAG, "Checking album thumb_str %s %s %s",title,id,thumbId);
-            if(thumbId == NULL || strlen(thumbId) == 0){
+
+        char *artistId = strtok(line, "~");
+        char *title = strtok(NULL, "~");
+        char *id = strtok(NULL, "~");
+
+        if (atoi(artistId) == selected_author->id)
+        {
+            char *thumbId = strtok(NULL, "~");
+            ESP_LOGI(TAG, "Checking album thumb_str %s %s %s", title, id, thumbId);
+            if (thumbId == NULL || strlen(thumbId) == 0)
+            {
                 continue;
             }
-            
-            
+
             strcpy(albums[num_albums].title, title);
-            albums[num_albums].artistId=selected_author->id;
-            albums[num_albums].id=atoi(id);
-            albums[num_albums].thumb_id=atoi(thumbId);
-            ESP_LOGI(TAG, "Added album id %d",albums[num_albums].id);
+            albums[num_albums].artistId = selected_author->id;
+            albums[num_albums].id = atoi(id);
+            albums[num_albums].thumb_id = atoi(thumbId);
+            ESP_LOGI(TAG, "Added album id %d", albums[num_albums].id);
             num_albums++;
         }
     }
@@ -216,54 +235,61 @@ void load_albums(){
     fclose(fp);
 }
 
-
-void load_authors(){
-    if(authors != NULL){
-        ESP_LOGI(TAG, "Already loaded");    
+void load_authors()
+{
+    if (authors != NULL)
+    {
+        ESP_LOGI(TAG, "Already loaded");
         return;
     }
     ESP_LOGI(TAG, "Load artists CSV");
 
     FILE *fp = fopen("/sdcard/artists.csv", "r"); // Open the MP3 file in binary mode
-    if (fp == NULL) {
+    if (fp == NULL)
+    {
         ESP_LOGI(TAG, "Unable to open file");
         return; // Indicate an error
     }
-    int num_lines=0;
-    char line[100+6+6];
-    char* n;
-    while (true) {
-        n=fgets(line, sizeof(line), fp);
-        if(n == NULL){
+    int num_lines = 0;
+    char line[100 + 6 + 6];
+    char *n;
+    while (true)
+    {
+        n = fgets(line, sizeof(line), fp);
+        if (n == NULL)
+        {
             break;
         }
         num_lines++;
     }
     fseek(fp, 0, 0);
-    
+
     ESP_LOGI(TAG, "Called malloc");
     authors = malloc(num_lines * sizeof(struct Author));
     ESP_LOGI(TAG, "Done malloc");
 
     num_authors = 0;
-    while (true) {
-        n=fgets(line, sizeof(line), fp);
-        
-        if(n == NULL){
+    while (true)
+    {
+        n = fgets(line, sizeof(line), fp);
+
+        if (n == NULL)
+        {
             break;
         }
-        
-        char* author_name = strtok (line,"~");
-        char* author_id = strtok (NULL,"~");
-        char* author_thumb_str=strtok (NULL,"~");
-        ESP_LOGI(TAG, "Checking author_thumb_str %s",author_name);
-        if(author_thumb_str == NULL || strlen(author_thumb_str) == 0){
+
+        char *author_name = strtok(line, "~");
+        char *author_id = strtok(NULL, "~");
+        char *author_thumb_str = strtok(NULL, "~");
+        ESP_LOGI(TAG, "Checking author_thumb_str %s", author_name);
+        if (author_thumb_str == NULL || strlen(author_thumb_str) == 0)
+        {
             continue;
         }
-        
+
         strcpy(authors[num_authors].name, author_name);
-        authors[num_authors].id=atoi(author_id);
-        authors[num_authors].thumb_id=atoi(author_thumb_str);
+        authors[num_authors].id = atoi(author_id);
+        authors[num_authors].thumb_id = atoi(author_thumb_str);
 
         num_authors++;
     }
@@ -271,124 +297,102 @@ void load_authors(){
     fclose(fp);
 }
 
-void image_tile(lv_obj_t * container, char* label, int image_id, lv_event_cb_t event_cb, void *user_data){
-    ESP_LOGI(TAG, "Populating tile for %s",label);
+void image_tile(lv_obj_t *container, char *label, int image_id, lv_event_cb_t event_cb, void *user_data)
+{
+    ESP_LOGI(TAG, "Populating tile for %s", label);
 
-
-    static lv_style_t btn_style;
-    lv_style_init(&btn_style);
-    lv_style_set_bg_color(&btn_style, lv_palette_main(LV_PALETTE_GREY));
-
-    lv_obj_t * btn = lv_btn_create(container);
-    lv_obj_add_style(btn, &btn_style, 0);
+    lv_obj_t *btn = lv_btn_create(container);
 
     lv_obj_set_size(btn, 180, 200);
     lv_obj_align(btn, LV_ALIGN_CENTER, 0, 0);
-    lv_obj_add_event_cb(btn, event_cb, LV_EVENT_CLICKED,  user_data);
-    
-    const lv_img_dsc_t * img_src=get_image_resource(image_id);
-    
-    lv_obj_t * img = lv_img_create(btn);
-    
-    lv_img_set_src(img, img_src);
-    
-    lv_obj_align(img, LV_ALIGN_CENTER, 0, 0);
+    lv_obj_add_event_cb(btn, event_cb, LV_EVENT_CLICKED, user_data);
+
+    // const lv_img_dsc_t *img_src = get_image_resource(image_id);
+
+    // lv_obj_t *img = lv_img_create(btn);
+
+    // lv_img_set_src(img, img_src);
+
+    // lv_obj_align(img, LV_ALIGN_CENTER, 0, 0);
 }
 
-lv_obj_t * init_page(){
-    static lv_style_t style;
-    lv_style_init(&style);
-    lv_style_set_border_width(&style, 0);
-
-    lv_obj_t * panel = lv_obj_create(lv_scr_act());
+lv_obj_t *init_page()
+{
+    lv_obj_t *panel = lv_obj_create(lv_scr_act());
     lv_obj_set_size(panel, 360, 360);
     lv_obj_set_scroll_snap_x(panel, LV_SCROLL_SNAP_CENTER);
     lv_obj_set_flex_flow(panel, LV_FLEX_FLOW_ROW);
     lv_obj_align(panel, LV_ALIGN_CENTER, 0, 0);
-    lv_obj_add_flag(panel, LV_OBJ_FLAG_SCROLL_ONE);
-    lv_obj_add_style(panel, &style, 0);
+    lv_obj_clear_flag(panel, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_border_width(panel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     return panel;
 }
-int SCROLL_PANEL_WIDTH=210;
-lv_obj_t * scroll_panel(lv_obj_t * parent){
-    static lv_style_t style;
-    lv_style_init(&style);
-    lv_style_set_border_width(&style, 0);
 
-    lv_obj_t * container = lv_obj_create(parent);
+int SCROLL_PANEL_WIDTH = 210;
+lv_obj_t *scroll_panel(lv_obj_t *parent)
+{
+    lv_obj_t *container = lv_obj_create(parent);
     lv_obj_set_size(container, SCROLL_PANEL_WIDTH, 350);
     lv_obj_clear_flag(container, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_add_style(container, &style, 0);
+    lv_obj_set_style_border_width(container, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     return container;
 }
 
+void show_authors_page()
+{
+    lv_obj_t *panel = init_page();
 
-void show_authors_page(){
-    lv_obj_t * panel = init_page();
+    int scroll_position = -1;
+    for (int i = 0; i < num_authors; i++)
+    {
+        lv_obj_t *container = scroll_panel(panel);
 
-    static lv_style_t btn_style;
-    lv_style_init(&btn_style);
-    lv_style_set_bg_color(&btn_style, lv_palette_main(LV_PALETTE_GREY));
-
-    static lv_style_t label_style;
-    lv_style_init(&label_style);
-    lv_style_set_text_font(&label_style, &lv_font_montserrat_20 );
-
-    int scroll_position=-1;
-    for (int i =0; i< num_authors; i++) {
-        lv_obj_t * container = scroll_panel(panel);
-        
-        image_tile(container,authors[i].name,authors[i].thumb_id,author_clicked, (void*)&authors[i]);
-        if(selected_author_id == authors[i].id){
+        image_tile(container, authors[i].name, authors[i].thumb_id, author_clicked, (void *)&authors[i]);
+        if (selected_author_id == authors[i].id)
+        {
             scroll_position = SCROLL_PANEL_WIDTH * i;
         }
     }
-     if(scroll_position > 0){
-        lv_obj_scroll_to_x(panel,scroll_position, false);
+
+    if (scroll_position > 0)
+    {
+        //lv_obj_scroll_to_x(panel, scroll_position, LV_ANIM_OFF);
     }
 }
 
-void show_albums_page(){
-    lv_obj_t * panel = init_page();
-   
-    int scroll_position=-1;
-    for (int i =0; i< num_albums; i++) {
-        lv_obj_t * container = scroll_panel(panel);
-        if(selected_album_id == albums[i].id){
+void show_albums_page()
+{
+    lv_obj_t *panel = init_page();
+
+    int scroll_position = -1;
+    for (int i = 0; i < num_albums; i++)
+    {
+        lv_obj_t *container = scroll_panel(panel);
+        if (selected_album_id == albums[i].id)
+        {
             scroll_position = SCROLL_PANEL_WIDTH * i;
         }
-        image_tile(container,albums[i].title,albums[i].thumb_id,album_clicked, (void*)&albums[i]);
+        image_tile(container, albums[i].title, albums[i].thumb_id, album_clicked, (void *)&albums[i]);
     }
 
-    if(scroll_position > 0){
-        lv_obj_scroll_to_x(panel,scroll_position, false);
+    if (scroll_position > 0)
+    {
+        lv_obj_scroll_to_x(panel, scroll_position, LV_ANIM_OFF);
     }
-    
 
-    static lv_style_t btn_style;
-    lv_style_init(&btn_style);
-    lv_style_set_bg_color(&btn_style, lv_palette_main(LV_PALETTE_GREY));
-
-    lv_obj_t * btn = lv_btn_create(lv_scr_act());
-    lv_obj_add_style(btn, &btn_style, 0);
+    lv_obj_t *btn = lv_btn_create(lv_scr_act());
     lv_obj_add_event_cb(btn, author_cleared, LV_EVENT_CLICKED, NULL);
-    lv_obj_set_size(btn,71,71);
+    lv_obj_set_size(btn, 71, 71);
     lv_obj_align(btn, LV_ALIGN_CENTER, 0, -130);
-    lv_obj_set_style_radius(btn, 35, LV_PART_MAIN| LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(btn, 35, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(btn, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-
-    static lv_style_t label_style;
-    lv_style_init(&label_style);
-    lv_style_set_text_font(&label_style, &lv_font_montserrat_20 );
-
-    lv_obj_t *  label = lv_label_create(btn);
-    lv_obj_add_style(label, &label_style, 0);
+    lv_obj_t *label = lv_label_create(btn);
     lv_label_set_text(label, LV_SYMBOL_NEW_LINE);
     lv_obj_center(label);
 }
-
 
 void main_ui_init(void)
 {
@@ -397,7 +401,5 @@ void main_ui_init(void)
     lv_theme_t *theme = lv_theme_default_init(dispp, lv_palette_main(LV_PALETTE_BLUE), lv_palette_main(LV_PALETTE_RED), true, LV_FONT_DEFAULT);
     lv_disp_set_theme(dispp, theme);
     load_authors();
-    show_authors_page(); 
+    show_authors_page();
 }
-
-

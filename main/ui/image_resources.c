@@ -179,9 +179,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_381
 };
 
 const lv_img_dsc_t image_381 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -367,9 +367,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_319
 };
 
 const lv_img_dsc_t image_3194 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -555,9 +555,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_318
 };
 
 const lv_img_dsc_t image_3185 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -743,9 +743,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_106
 };
 
 const lv_img_dsc_t image_1062 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -931,9 +931,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_361
 };
 
 const lv_img_dsc_t image_3610 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -1119,9 +1119,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_958
 };
 
 const lv_img_dsc_t image_958 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -1288,9 +1288,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_959
 };
 
 const lv_img_dsc_t image_959 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 131,
   .data_size = 9889,
@@ -1447,9 +1447,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_311
 };
 
 const lv_img_dsc_t image_3115 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 121,
   .data_size = 9139,
@@ -1635,9 +1635,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_238
 };
 
 const lv_img_dsc_t image_2383 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 110,
   .header.h = 150,
   .data_size = 8314,
@@ -1823,9 +1823,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_240
 };
 
 const lv_img_dsc_t image_2408 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 101,
   .header.h = 150,
   .data_size = 7714,
@@ -2011,9 +2011,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_243
 };
 
 const lv_img_dsc_t image_2430 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 92,
   .header.h = 150,
   .data_size = 6964,
@@ -2199,9 +2199,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_239
 };
 
 const lv_img_dsc_t image_2398 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 96,
   .header.h = 150,
   .data_size = 7264,
@@ -2387,9 +2387,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_241
 };
 
 const lv_img_dsc_t image_2418 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 101,
   .header.h = 150,
   .data_size = 7714,
@@ -2575,9 +2575,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_312
 };
 
 const lv_img_dsc_t image_3122 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 119,
   .header.h = 150,
   .data_size = 9064,
@@ -2725,9 +2725,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_313
 };
 
 const lv_img_dsc_t image_3132 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 112,
   .data_size = 8464,
@@ -2913,9 +2913,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_107
 };
 
 const lv_img_dsc_t image_1071 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -3101,9 +3101,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_373
 };
 
 const lv_img_dsc_t image_3735 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 100,
   .header.h = 150,
   .data_size = 7564,
@@ -3289,9 +3289,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_324
 };
 
 const lv_img_dsc_t image_3247 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -3477,9 +3477,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_324
 };
 
 const lv_img_dsc_t image_3248 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -3665,9 +3665,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_249
 };
 
 const lv_img_dsc_t image_2498 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 149,
   .header.h = 150,
   .data_size = 11314,
@@ -3853,9 +3853,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_289
 };
 
 const lv_img_dsc_t image_2894 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 107,
   .header.h = 150,
   .data_size = 8164,
@@ -4041,9 +4041,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_100
 };
 
 const lv_img_dsc_t image_1006 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -4229,9 +4229,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_320
 };
 
 const lv_img_dsc_t image_3204 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -4417,9 +4417,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_246
 };
 
 const lv_img_dsc_t image_2469 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -4605,9 +4605,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_100
 };
 
 const lv_img_dsc_t image_1007 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -4793,9 +4793,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_67 
 };
 
 const lv_img_dsc_t image_67 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -4981,9 +4981,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_79 
 };
 
 const lv_img_dsc_t image_79 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -5169,9 +5169,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_64 
 };
 
 const lv_img_dsc_t image_64 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -5357,9 +5357,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_70 
 };
 
 const lv_img_dsc_t image_70 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -5545,9 +5545,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_76 
 };
 
 const lv_img_dsc_t image_76 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -5733,9 +5733,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_73 
 };
 
 const lv_img_dsc_t image_73 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -5921,9 +5921,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_82 
 };
 
 const lv_img_dsc_t image_82 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -6109,9 +6109,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_981
 };
 
 const lv_img_dsc_t image_981 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -6297,9 +6297,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_266
 };
 
 const lv_img_dsc_t image_2662 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 98,
   .header.h = 150,
   .data_size = 7414,
@@ -6485,9 +6485,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_256
 };
 
 const lv_img_dsc_t image_2569 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 98,
   .header.h = 150,
   .data_size = 7414,
@@ -6672,9 +6672,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_260
 };
 
 const lv_img_dsc_t image_2606 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 149,
   .data_size = 11239,
@@ -6860,9 +6860,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_982
 };
 
 const lv_img_dsc_t image_982 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 98,
   .header.h = 150,
   .data_size = 7414,
@@ -7048,9 +7048,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_264
 };
 
 const lv_img_dsc_t image_2642 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 98,
   .header.h = 150,
   .data_size = 7414,
@@ -7236,9 +7236,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_256
 };
 
 const lv_img_dsc_t image_2567 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 97,
   .header.h = 150,
   .data_size = 7414,
@@ -7424,9 +7424,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_260
 };
 
 const lv_img_dsc_t image_2609 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 98,
   .header.h = 150,
   .data_size = 7414,
@@ -7612,9 +7612,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_550
 };
 
 const lv_img_dsc_t image_550 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -7800,9 +7800,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_124
 };
 
 const lv_img_dsc_t image_1240 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -7988,9 +7988,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_497
 };
 
 const lv_img_dsc_t image_497 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -8176,9 +8176,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_535
 };
 
 const lv_img_dsc_t image_535 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -8364,9 +8364,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_133
 };
 
 const lv_img_dsc_t image_1338 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -8552,9 +8552,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_119
 };
 
 const lv_img_dsc_t image_1191 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -8740,9 +8740,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_128
 };
 
 const lv_img_dsc_t image_1283 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -8928,9 +8928,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_119
 };
 
 const lv_img_dsc_t image_1195 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -9116,9 +9116,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_120
 };
 
 const lv_img_dsc_t image_1207 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -9304,9 +9304,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_131
 };
 
 const lv_img_dsc_t image_1316 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -9492,9 +9492,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_130
 };
 
 const lv_img_dsc_t image_1305 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -9680,9 +9680,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_132
 };
 
 const lv_img_dsc_t image_1327 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -9868,9 +9868,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_127
 };
 
 const lv_img_dsc_t image_1272 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -10056,9 +10056,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_456
 };
 
 const lv_img_dsc_t image_456 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -10244,9 +10244,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_469
 };
 
 const lv_img_dsc_t image_469 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -10432,9 +10432,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_482
 };
 
 const lv_img_dsc_t image_482 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 101,
   .header.h = 150,
   .data_size = 7714,
@@ -10620,9 +10620,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_126
 };
 
 const lv_img_dsc_t image_1261 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -10808,9 +10808,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_118
 };
 
 const lv_img_dsc_t image_1189 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -10996,9 +10996,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_119
 };
 
 const lv_img_dsc_t image_1193 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -11184,9 +11184,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_452
 };
 
 const lv_img_dsc_t image_452 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -11372,9 +11372,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_572
 };
 
 const lv_img_dsc_t image_572 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -11560,9 +11560,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_518
 };
 
 const lv_img_dsc_t image_518 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -11748,9 +11748,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_121
 };
 
 const lv_img_dsc_t image_1218 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -11936,9 +11936,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_129
 };
 
 const lv_img_dsc_t image_1294 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -12124,9 +12124,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_561
 };
 
 const lv_img_dsc_t image_561 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -12312,9 +12312,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_342
 };
 
 const lv_img_dsc_t image_3425 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -12486,9 +12486,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_341
 };
 
 const lv_img_dsc_t image_3415 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 136,
   .data_size = 10264,
@@ -12674,9 +12674,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_285
 };
 
 const lv_img_dsc_t image_2855 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -12862,9 +12862,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_274
 };
 
 const lv_img_dsc_t image_2743 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -13050,9 +13050,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_277
 };
 
 const lv_img_dsc_t image_2772 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -13238,9 +13238,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_280
 };
 
 const lv_img_dsc_t image_2807 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -13426,9 +13426,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_283
 };
 
 const lv_img_dsc_t image_2832 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -13614,9 +13614,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_137
 };
 
 const lv_img_dsc_t image_1373 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -13802,9 +13802,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_106
 };
 
 const lv_img_dsc_t image_1067 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -13990,9 +13990,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_106
 };
 
 const lv_img_dsc_t image_1068 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -14178,9 +14178,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_86 
 };
 
 const lv_img_dsc_t image_86 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 101,
   .header.h = 150,
   .data_size = 7714,
@@ -14360,9 +14360,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_104
 };
 
 const lv_img_dsc_t image_104 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 144,
   .data_size = 10864,
@@ -14548,9 +14548,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_122
 };
 
 const lv_img_dsc_t image_122 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -14720,9 +14720,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_105
 };
 
 const lv_img_dsc_t image_105 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 134,
   .data_size = 10114,
@@ -14908,9 +14908,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_342
 };
 
 const lv_img_dsc_t image_3427 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 112,
   .header.h = 150,
   .data_size = 8464,
@@ -15096,9 +15096,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_215
 };
 
 const lv_img_dsc_t image_215 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -15284,9 +15284,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_204
 };
 
 const lv_img_dsc_t image_204 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -15472,9 +15472,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_209
 };
 
 const lv_img_dsc_t image_209 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -15660,9 +15660,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_175
 };
 
 const lv_img_dsc_t image_175 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -15848,9 +15848,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_189
 };
 
 const lv_img_dsc_t image_189 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -16036,9 +16036,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_167
 };
 
 const lv_img_dsc_t image_167 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -16224,9 +16224,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_213
 };
 
 const lv_img_dsc_t image_213 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -16412,9 +16412,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_155
 };
 
 const lv_img_dsc_t image_155 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -16600,9 +16600,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_163
 };
 
 const lv_img_dsc_t image_163 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -16788,9 +16788,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_211
 };
 
 const lv_img_dsc_t image_211 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -16976,9 +16976,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_217
 };
 
 const lv_img_dsc_t image_217 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -17164,9 +17164,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_151
 };
 
 const lv_img_dsc_t image_151 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -17352,9 +17352,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_159
 };
 
 const lv_img_dsc_t image_159 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -17540,9 +17540,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_171
 };
 
 const lv_img_dsc_t image_171 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -17728,9 +17728,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_351
 };
 
 const lv_img_dsc_t image_3511 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -17916,9 +17916,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_368
 };
 
 const lv_img_dsc_t image_3687 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -18104,9 +18104,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_365
 };
 
 const lv_img_dsc_t image_3656 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 99,
   .header.h = 150,
   .data_size = 7564,
@@ -18292,9 +18292,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_361
 };
 
 const lv_img_dsc_t image_3617 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 98,
   .header.h = 150,
   .data_size = 7414,
@@ -18480,9 +18480,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_351
 };
 
 const lv_img_dsc_t image_3512 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 98,
   .header.h = 150,
   .data_size = 7414,
@@ -18668,9 +18668,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_356
 };
 
 const lv_img_dsc_t image_3569 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 99,
   .header.h = 150,
   .data_size = 7564,
@@ -18856,9 +18856,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_355
 };
 
 const lv_img_dsc_t image_3550 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 99,
   .header.h = 150,
   .data_size = 7564,
@@ -19044,9 +19044,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_359
 };
 
 const lv_img_dsc_t image_3592 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 101,
   .header.h = 150,
   .data_size = 7714,
@@ -19232,9 +19232,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_372
 };
 
 const lv_img_dsc_t image_3725 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -19420,9 +19420,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_849
 };
 
 const lv_img_dsc_t image_849 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 113,
   .header.h = 150,
   .data_size = 8614,
@@ -19608,9 +19608,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_373
 };
 
 const lv_img_dsc_t image_3732 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -19796,9 +19796,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_745
 };
 
 const lv_img_dsc_t image_745 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -19984,9 +19984,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_811
 };
 
 const lv_img_dsc_t image_811 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 99,
   .header.h = 150,
   .data_size = 7564,
@@ -20172,9 +20172,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_809
 };
 
 const lv_img_dsc_t image_809 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -20360,9 +20360,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_813
 };
 
 const lv_img_dsc_t image_813 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 104,
   .header.h = 150,
   .data_size = 7864,
@@ -20548,9 +20548,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_724
 };
 
 const lv_img_dsc_t image_724 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -20736,9 +20736,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_806
 };
 
 const lv_img_dsc_t image_806 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 97,
   .header.h = 150,
   .data_size = 7414,
@@ -20924,9 +20924,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_895
 };
 
 const lv_img_dsc_t image_895 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 104,
   .header.h = 150,
   .data_size = 7864,
@@ -21112,9 +21112,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_148
 };
 
 const lv_img_dsc_t image_1483 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -21300,9 +21300,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_172
 };
 
 const lv_img_dsc_t image_1729 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 104,
   .header.h = 150,
   .data_size = 7864,
@@ -21488,9 +21488,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_853
 };
 
 const lv_img_dsc_t image_853 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -21676,9 +21676,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_168
 };
 
 const lv_img_dsc_t image_1681 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 92,
   .header.h = 150,
   .data_size = 6964,
@@ -21864,9 +21864,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_162
 };
 
 const lv_img_dsc_t image_1629 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -22052,9 +22052,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_782
 };
 
 const lv_img_dsc_t image_782 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 95,
   .header.h = 150,
   .data_size = 7264,
@@ -22240,9 +22240,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_151
 };
 
 const lv_img_dsc_t image_1513 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -22428,9 +22428,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_780
 };
 
 const lv_img_dsc_t image_780 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -22616,9 +22616,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_777
 };
 
 const lv_img_dsc_t image_777 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -22804,9 +22804,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_746
 };
 
 const lv_img_dsc_t image_746 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -22992,9 +22992,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_845
 };
 
 const lv_img_dsc_t image_845 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -23180,9 +23180,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_165
 };
 
 const lv_img_dsc_t image_1655 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -23368,9 +23368,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_884
 };
 
 const lv_img_dsc_t image_884 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -23551,9 +23551,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_329
 };
 
 const lv_img_dsc_t image_3299 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 145,
   .data_size = 10939,
@@ -23739,9 +23739,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_330
 };
 
 const lv_img_dsc_t image_3300 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -23927,9 +23927,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_372
 };
 
 const lv_img_dsc_t image_3729 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 113,
   .header.h = 150,
   .data_size = 8614,
@@ -24115,9 +24115,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_183
 };
 
 const lv_img_dsc_t image_1835 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -24303,9 +24303,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_183
 };
 
 const lv_img_dsc_t image_1836 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -24491,9 +24491,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_180
 };
 
 const lv_img_dsc_t image_1800 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -24679,9 +24679,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_288
 };
 
 const lv_img_dsc_t image_2882 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -24867,9 +24867,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_216
 };
 
 const lv_img_dsc_t image_2161 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -25055,9 +25055,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_363
 };
 
 const lv_img_dsc_t image_363 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -25243,9 +25243,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_194
 };
 
 const lv_img_dsc_t image_1944 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -25430,9 +25430,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_382
 };
 
 const lv_img_dsc_t image_382 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 149,
   .data_size = 11239,
@@ -25618,9 +25618,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_17 
 };
 
 const lv_img_dsc_t image_17 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -25806,9 +25806,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_40 
 };
 
 const lv_img_dsc_t image_40 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -25994,9 +25994,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_2 u
 };
 
 const lv_img_dsc_t image_2 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 149,
   .header.h = 150,
   .data_size = 11314,
@@ -26182,9 +26182,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_339
 };
 
 const lv_img_dsc_t image_3399 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -26370,9 +26370,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_52 
 };
 
 const lv_img_dsc_t image_52 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 101,
   .header.h = 150,
   .data_size = 7714,
@@ -26558,9 +26558,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_215
 };
 
 const lv_img_dsc_t image_2153 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -26746,9 +26746,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_323
 };
 
 const lv_img_dsc_t image_3237 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 112,
   .header.h = 150,
   .data_size = 8464,
@@ -26934,9 +26934,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_425
 };
 
 const lv_img_dsc_t image_425 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 143,
   .header.h = 150,
   .data_size = 10864,
@@ -27122,9 +27122,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_898
 };
 
 const lv_img_dsc_t image_898 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -27310,9 +27310,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_111
 };
 
 const lv_img_dsc_t image_1111 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -27498,9 +27498,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_237
 };
 
 const lv_img_dsc_t image_237 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -27686,9 +27686,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_184
 };
 
 const lv_img_dsc_t image_1849 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 113,
   .header.h = 150,
   .data_size = 8614,
@@ -27874,9 +27874,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_227
 };
 
 const lv_img_dsc_t image_2271 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 143,
   .header.h = 150,
   .data_size = 10864,
@@ -28062,9 +28062,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_340
 };
 
 const lv_img_dsc_t image_340 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -28250,9 +28250,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_211
 };
 
 const lv_img_dsc_t image_2113 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -28438,9 +28438,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_222
 };
 
 const lv_img_dsc_t image_2224 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 144,
   .header.h = 150,
   .data_size = 10864,
@@ -28626,9 +28626,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_342
 };
 
 const lv_img_dsc_t image_3420 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -28814,9 +28814,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_292
 };
 
 const lv_img_dsc_t image_292 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 141,
   .header.h = 150,
   .data_size = 10714,
@@ -29002,9 +29002,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_188
 };
 
 const lv_img_dsc_t image_1888 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 141,
   .header.h = 150,
   .data_size = 10714,
@@ -29190,9 +29190,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_340
 };
 
 const lv_img_dsc_t image_3400 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -29378,9 +29378,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_60 
 };
 
 const lv_img_dsc_t image_60 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -29566,9 +29566,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_295
 };
 
 const lv_img_dsc_t image_2953 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -29754,9 +29754,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_303
 };
 
 const lv_img_dsc_t image_3039 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 99,
   .header.h = 150,
   .data_size = 7564,
@@ -29942,9 +29942,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_295
 };
 
 const lv_img_dsc_t image_2954 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 101,
   .header.h = 150,
   .data_size = 7714,
@@ -30130,9 +30130,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_305
 };
 
 const lv_img_dsc_t image_3056 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 96,
   .header.h = 150,
   .data_size = 7264,
@@ -30318,9 +30318,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_297
 };
 
 const lv_img_dsc_t image_2971 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 99,
   .header.h = 150,
   .data_size = 7564,
@@ -30506,9 +30506,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_299
 };
 
 const lv_img_dsc_t image_2990 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 101,
   .header.h = 150,
   .data_size = 7714,
@@ -30694,9 +30694,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_300
 };
 
 const lv_img_dsc_t image_3007 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 101,
   .header.h = 150,
   .data_size = 7714,
@@ -30882,9 +30882,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_302
 };
 
 const lv_img_dsc_t image_3023 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 100,
   .header.h = 150,
   .data_size = 7564,
@@ -31070,9 +31070,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_328
 };
 
 const lv_img_dsc_t image_3287 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 104,
   .header.h = 150,
   .data_size = 7864,
@@ -31258,9 +31258,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_343
 };
 
 const lv_img_dsc_t image_3437 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -31446,9 +31446,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_343
 };
 
 const lv_img_dsc_t image_3436 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 102,
   .header.h = 150,
   .data_size = 7714,
@@ -31634,9 +31634,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_343
 };
 
 const lv_img_dsc_t image_3435 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -31822,9 +31822,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_343
 };
 
 const lv_img_dsc_t image_3434 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 96,
   .header.h = 150,
   .data_size = 7264,
@@ -32010,9 +32010,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_343
 };
 
 const lv_img_dsc_t image_3433 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -32198,9 +32198,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_343
 };
 
 const lv_img_dsc_t image_3432 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -32386,9 +32386,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_343
 };
 
 const lv_img_dsc_t image_3431 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 103,
   .header.h = 150,
   .data_size = 7864,
@@ -32574,9 +32574,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_575
 };
 
 const lv_img_dsc_t image_575 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -32762,9 +32762,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_135
 };
 
 const lv_img_dsc_t image_1358 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 128,
   .header.h = 150,
   .data_size = 9664,
@@ -32950,9 +32950,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_327
 };
 
 const lv_img_dsc_t image_3270 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 113,
   .header.h = 150,
   .data_size = 8614,
@@ -33138,9 +33138,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_140
 };
 
 const lv_img_dsc_t image_140 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 100,
   .header.h = 150,
   .data_size = 7564,
@@ -33326,9 +33326,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_113
 };
 
 const lv_img_dsc_t image_1135 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -33514,9 +33514,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_113
 };
 
 const lv_img_dsc_t image_1136 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 117,
   .header.h = 150,
   .data_size = 8914,
@@ -33702,9 +33702,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_103
 };
 
 const lv_img_dsc_t image_1039 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -33890,9 +33890,7 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_342
 };
 
 const lv_img_dsc_t image_3429 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
   .header.w = 98,
   .header.h = 150,
   .data_size = 7414,
@@ -34078,9 +34076,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_309
 };
 
 const lv_img_dsc_t image_3091 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -34266,9 +34264,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_309
 };
 
 const lv_img_dsc_t image_3092 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 149,
   .header.h = 150,
   .data_size = 11314,
@@ -34454,9 +34452,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_179
 };
 
 const lv_img_dsc_t image_1797 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -34642,9 +34640,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_307
 };
 
 const lv_img_dsc_t image_3073 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 100,
   .header.h = 150,
   .data_size = 7564,
@@ -34830,9 +34828,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_310
 };
 
 const lv_img_dsc_t image_3103 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,
@@ -35018,9 +35016,9 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_IMAGE_308
 };
 
 const lv_img_dsc_t image_3080 = {
-  .header.cf = LV_IMG_CF_INDEXED_4BIT,
-  .header.always_zero = 0,
-  .header.reserved = 0,
+  .header.cf = LV_COLOR_FORMAT_I4,
+  
+  
   .header.w = 150,
   .header.h = 150,
   .data_size = 11314,

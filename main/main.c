@@ -4,7 +4,8 @@
 #include "SD_MMC.h"
 #include "Wireless.h"
 #include "TCA9554PWR.h"
-#include "lv_example_get_started.h"
+//#include "lv_example_get_started.h"
+#include "LVGL_Driver.h"
 #include "BAT_Driver.h"
 #include "PCM5101.h"
 #include "main_ui.h"
@@ -28,6 +29,7 @@ static void toggle_backlight(){
 
 void Driver_Loop(void *parameter)
 {
+    ESP_LOGI(TAG,"In driver loop");
     Wireless_Init();
     //WIFI_CONNECT("zosephina","eatspoop");
     int last_button_state=1;
@@ -35,6 +37,7 @@ void Driver_Loop(void *parameter)
     int btn_press_start=0;
     while(1)
     {
+        ESP_LOGI(TAG,"In driver loop loop");
         PCF85063_Loop();
         
         
@@ -67,7 +70,7 @@ void Driver_Loop(void *parameter)
         }
         prev_battery_percentage=battery_percentage;
         
-
+        ESP_LOGI(TAG,"Done driver loop loop");
         vTaskDelay(pdMS_TO_TICKS(100));
     }
     vTaskDelete(NULL);
@@ -117,9 +120,11 @@ void app_main(void)
 
 
     while (1) {
+        ESP_LOGI(TAG,"Setting task delay");
         // raise the task priority of LVGL and/or reduce the handler period can improve the performance
         vTaskDelay(pdMS_TO_TICKS(10));
         // The task running lv_timer_handler should have lower priority than that running `lv_tick_inc`
+        ESP_LOGI(TAG,"Calling timer handler");
         lv_timer_handler();
     }
 }

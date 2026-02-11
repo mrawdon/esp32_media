@@ -1,5 +1,6 @@
 dependencies:
-  idf: '>=4.4'
-  lvgl/lvgl: ~8.3.0
+  lvgl/lvgl: "^9.4.0"               # Use the desired version
+  idf:
+    version: ">=5.0.0"             # Ensure compatibility with your ESP-IDF version
   chmorgan/esp-audio-player: ==1.0.7
   chmorgan/esp-libhelix-mp3: ==1.0.3

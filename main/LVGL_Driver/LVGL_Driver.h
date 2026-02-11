@@ -13,13 +13,16 @@
 #define LVGL_BUF_LEN  (EXAMPLE_LCD_WIDTH * EXAMPLE_LCD_HEIGHT/20)
 #define EXAMPLE_LVGL_TICK_PERIOD_MS    2
 
-extern lv_disp_draw_buf_t disp_buf;                                                 // contains internal graphic buffer(s) called draw buffer(s)
-extern lv_disp_drv_t disp_drv;                                                      // contains callback functions
-extern lv_disp_t *disp;    
+/* LVGL v9 uses lv_display_t instead of lv_disp_t */
+extern lv_display_t *disp;
 
-void example_lvgl_flush_cb(lv_disp_drv_t *drv, const lv_area_t *area, lv_color_t *color_map);
-/* Rotate display and touch, when rotated screen in LVGL. Called when driver parameters are updated. */
-void example_lvgl_port_update_callback(lv_disp_drv_t *drv);
+void example_lvgl_flush_cb(lv_display_t *display,
+                           const lv_area_t *area,
+                           uint8_t *px_map);
+
+/* Rotation update event callback */
+void example_lvgl_port_update_callback(lv_event_t * e);
+
 void example_increase_lvgl_tick(void *arg);
 
-void LVGL_Init(void);                     // Call this function to initialize the screen (must be called in the main function) !!!!!
+void LVGL_Init(void);

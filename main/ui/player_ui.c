@@ -1,7 +1,5 @@
 #include "player_ui.h"
 
-
-
 bool isPlaying = false;
 int trackNumber = 0;
 
@@ -40,7 +38,11 @@ void UI_PlayPauseButtonCallback(lv_event_t *e) {
     isPlaying=!isPlaying;
     
     // Update button state
-    lv_obj_add_state(ui_Button_PlayPause, isPlaying ? LV_STATE_CHECKED : 0);
+    if(isPlaying) {
+        lv_obj_add_state(ui_Button_PlayPause, LV_STATE_CHECKED);
+    } else {
+        lv_obj_clear_state(ui_Button_PlayPause, LV_STATE_CHECKED);
+    }
 }
 
 void UI_NextButtonCallback(lv_event_t *e) {
@@ -63,10 +65,7 @@ void UI_VolumeCallback(lv_event_t *e) {
     Volume_adjustment(value);
 }
 
-
-
 void setup_events(){
-
     // Play/Pause button
     lv_obj_add_event_cb(ui_Button_PlayPause, UI_PlayPauseButtonCallback, LV_EVENT_CLICKED, NULL);
     
@@ -78,23 +77,19 @@ void setup_events(){
     
     // Volume arc control
     lv_obj_add_event_cb(ui_volume_slider, UI_VolumeCallback, LV_EVENT_VALUE_CHANGED, NULL);
-    
-    
 }
 
 void check_next_track(){
     //audio_player_state_t  audio_state = audio_player_get_state();
     if(isPlaying){
         if(Music_Next_Flag){
-            Music_Next_Flag = 0;                                      
+            Music_Next_Flag = 0;           
             trackNumber++;
     
             play_track();
-        }                 
+        }       
     }
-    
 }
-
 
 void UIController_UpdateTimeDisplay() {
     if(tracks == NULL){
@@ -123,9 +118,7 @@ void UIController_UpdateTimeDisplay() {
 
     
     lv_bar_set_value(ui_Bar1, elapsed_percent, LV_ANIM_OFF);
-    
 }
-
 
 void update_ui(){
     // Update time display every 1 second
@@ -133,14 +126,17 @@ void update_ui(){
     UIController_UpdateTimeDisplay();
     
     // Update play/pause button state
-    lv_obj_add_state(ui_Button_PlayPause, isPlaying? LV_STATE_CHECKED : 0);
+    if(isPlaying) {
+        lv_obj_add_state(ui_Button_PlayPause, LV_STATE_CHECKED);
+    } else {
+        lv_obj_clear_state(ui_Button_PlayPause, LV_STATE_CHECKED);
+    }
 }
-
-
+uint32_t UI_TIMER_CALLBACK_PERIOD=500;
 static void ui_timer_callback(lv_timer_t *timer) {
     if(isPlaying){
-        //super hacky
-        elapsed+=timer->period;
+        
+        elapsed+=UI_TIMER_CALLBACK_PERIOD;
     }
     
     check_next_track();
@@ -148,8 +144,6 @@ static void ui_timer_callback(lv_timer_t *timer) {
 }
 
 lv_event_cb_t * exit_cb = NULL;
-
-
 
 static void exit_player(lv_event_t * e){
     Music_pause();
@@ -162,40 +156,25 @@ static void exit_player(lv_event_t * e){
     album_cleared();
 }
 
-
 int DEFAULT_VOLUME=10;
 void start_player(){
-    
-    
     ui_init();
-    
-    
-
 
     if(selected_album != NULL){
-        /*lv_obj_t * img = lv_img_create(ui_Bottom);
-        lv_obj_set_size(img, 360, 360);
-        lv_obj_set_align(img,LV_ALIGN_CENTER);
-        lv_img_set_src(img, get_image_resource(selected_album->thumb_id));
-        lv_obj_clear_flag( ui_Bottom, LV_OBJ_FLAG_SCROLLABLE);*/
-
         lv_obj_t *  album_label = lv_label_create(ui_Bottom);
         
         lv_label_set_text(album_label, selected_album->title);
         lv_obj_center(album_label);
-
-        
-
     }
+
     static lv_style_t btn_style;
     lv_style_init(&btn_style);
     lv_style_set_bg_color(&btn_style, lv_palette_main(LV_PALETTE_GREY));
 
     static lv_style_t label_style;
     lv_style_init(&label_style);
-    lv_style_set_text_font(&label_style, &lv_font_montserrat_20 );
+    lv_style_set_text_font(&label_style, &lv_font_montserrat_20);
 
-    
     lv_obj_t * btn = lv_btn_create(lv_scr_act());
     lv_obj_add_style(btn, &btn_style, 0);
     lv_obj_add_event_cb(btn, exit_player, LV_EVENT_CLICKED, NULL);
@@ -203,36 +182,23 @@ void start_player(){
     lv_obj_align(btn, LV_ALIGN_CENTER, 0, -130);
     lv_obj_set_style_radius(btn, 35, LV_PART_MAIN| LV_STATE_DEFAULT);
 
-   
     lv_obj_t *  label = lv_label_create(btn);
     lv_obj_add_style(label, &label_style, 0);
     lv_label_set_text(label, LV_SYMBOL_NEW_LINE);
     lv_obj_center(label);
 
-
-
-    lv_slider_set_value(ui_volume_slider, DEFAULT_VOLUME, false);
+    lv_slider_set_value(ui_volume_slider, DEFAULT_VOLUME, LV_ANIM_OFF);
     Volume_adjustment(DEFAULT_VOLUME );
 
     setup_events();
     if(ui_update_timer == NULL && next_track_timer == NULL){
-        ui_update_timer = lv_timer_create(ui_timer_callback, 500, NULL);
+        ui_update_timer = lv_timer_create(ui_timer_callback, UI_TIMER_CALLBACK_PERIOD, NULL);
         next_track_timer = lv_timer_create(check_next_track, 100, NULL);
     }else{
         lv_timer_resume(ui_update_timer);
         lv_timer_resume(next_track_timer);
     }
 
-
-  
-    
-
-
-    
-    
-
     play_track();
-
     update_ui();
-
 }
