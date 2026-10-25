@@ -4,6 +4,7 @@
 // Project name: example_project
 
 #include "main_ui.h"
+#include "play_state.h"
 
 static const char *TAG = "UI";
 
@@ -136,6 +137,7 @@ void load_tracks(){
             if(file == NULL || strlen(file) == 0){
                 continue;
             }
+            file[strcspn(file, "\r\n")] = '\0';
             strcpy(tracks[num_tracks].file, file);
             tracks[num_tracks].albumId=selected_album_id;
             tracks[num_tracks].duration=atoi(duration);
@@ -390,6 +392,44 @@ void show_albums_page(){
 }
 
 
+// Reopen the album that was playing when the device was last used and resume it.
+// Returns false if there is nothing to resume.
+static bool resume_last_session(){
+    int author_id, album_id;
+    const char *file;
+    if(!play_state_get_last(&author_id, &album_id, &file)){
+        return false;
+    }
+    // the album's last track finished, so there is nothing in progress
+    if(play_state_get_album_track(album_id) == NULL){
+        return false;
+    }
+    for(int i = 0; i < num_authors; i++){
+        if(authors[i].id != author_id){
+            continue;
+        }
+        selected_author = &authors[i];
+        selected_author_id = author_id;
+        load_albums();
+        for(int j = 0; j < num_albums; j++){
+            if(albums[j].id == album_id){
+                ESP_LOGI(TAG, "Resuming album %s", albums[j].title);
+                selected_album = &albums[j];
+                selected_album_id = album_id;
+                load_tracks();
+                start_player();
+                return true;
+            }
+        }
+        break;
+    }
+    ESP_LOGI(TAG, "Last played album %d not found", album_id);
+    selected_author = NULL;
+    selected_author_id = -1;
+    num_albums = 0;
+    return false;
+}
+
 void main_ui_init(void)
 {
     Set_Backlight(60);
@@ -397,7 +437,10 @@ void main_ui_init(void)
     lv_theme_t *theme = lv_theme_default_init(dispp, lv_palette_main(LV_PALETTE_BLUE), lv_palette_main(LV_PALETTE_RED), true, LV_FONT_DEFAULT);
     lv_disp_set_theme(dispp, theme);
     load_authors();
-    show_authors_page(); 
+    play_state_load();
+    if(!resume_last_session()){
+        show_authors_page();
+    }
 }
 
 

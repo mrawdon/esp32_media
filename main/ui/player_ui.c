@@ -1,4 +1,5 @@
 #include "player_ui.h"
+#include "play_state.h"
 
 
 
@@ -13,6 +14,22 @@ static lv_timer_t *next_track_timer = NULL;
 long elapsed = 0;
 static const char *TAG = "PLAYER_UI";
 
+#define STATE_SAVE_INTERVAL_MS 60000
+static uint32_t last_state_save = 0;
+
+static bool track_valid(){
+    return tracks != NULL && trackNumber >= 0 && trackNumber < num_tracks;
+}
+
+// Write the current track and position to the SD card state file
+static void save_position(){
+    if(!track_valid()){
+        return;
+    }
+    play_state_save(selected_album->artistId, selected_album->id, tracks[trackNumber].file, (uint32_t)elapsed);
+    last_state_save = lv_tick_get();
+}
+
 void play_track(){
     ESP_LOGI(TAG, "play_track %d / %d",trackNumber, num_tracks);
     if(trackNumber < 0){
@@ -21,18 +38,33 @@ void play_track(){
         elapsed = 0;
     }else if(trackNumber < num_tracks){
         isPlaying = true;
-        elapsed = 0;
-        ESP_LOGI(TAG, "Starting track %s",tracks[trackNumber].file);
-        Play_Music("/sdcard/audio_files",tracks[trackNumber].file);
+        // pick up where this track was left off, if it was played before
+        elapsed = play_state_get_position(tracks[trackNumber].file);
+        if(elapsed >= tracks[trackNumber].duration){
+            elapsed = 0;
+        }
+        ESP_LOGI(TAG, "Starting track %s at %ld ms",tracks[trackNumber].file, elapsed);
+        Play_Music_At("/sdcard/audio_files",tracks[trackNumber].file, (uint32_t)elapsed, (uint32_t)tracks[trackNumber].duration);
+        save_position();
     }else{
         isPlaying = false;
     }
+}
+
+// Save where we are, then switch to another track
+static void change_track(int delta){
+    if(isPlaying){
+        save_position();
+    }
+    trackNumber += delta;
+    play_track();
 }
 
 void UI_PlayPauseButtonCallback(lv_event_t *e) {
     // Toggle playback - only plays when explicitly pressed
     if(isPlaying){
         Music_pause();
+        save_position();
     }else{
         Music_resume();
     }
@@ -44,15 +76,11 @@ void UI_PlayPauseButtonCallback(lv_event_t *e) {
 }
 
 void UI_NextButtonCallback(lv_event_t *e) {
-    trackNumber++;
-    
-    play_track();
+    change_track(1);
 }
 
 void UI_PreviousButtonCallback(lv_event_t *e) {
-    trackNumber--;
-    
-    play_track();
+    change_track(-1);
 }
 
 void UI_VolumeCallback(lv_event_t *e) {
@@ -86,7 +114,11 @@ void check_next_track(){
     //audio_player_state_t  audio_state = audio_player_get_state();
     if(isPlaying){
         if(Music_Next_Flag){
-            Music_Next_Flag = 0;                                      
+            Music_Next_Flag = 0;
+            // finished: next time this track is chosen it starts from the beginning
+            if(track_valid()){
+                play_state_clear(tracks[trackNumber].file);
+            }
             trackNumber++;
     
             play_track();
@@ -141,6 +173,9 @@ static void ui_timer_callback(lv_timer_t *timer) {
     if(isPlaying){
         //super hacky
         elapsed+=timer->period;
+        if(lv_tick_elaps(last_state_save) >= STATE_SAVE_INTERVAL_MS){
+            save_position();
+        }
     }
     
     check_next_track();
@@ -153,6 +188,11 @@ lv_event_cb_t * exit_cb = NULL;
 
 static void exit_player(lv_event_t * e){
     Music_pause();
+    if(isPlaying){
+        save_position();
+    }
+    // leaving the player on purpose: keep the position, but don't auto-resume at startup
+    play_state_clear_last();
     isPlaying = false;
     trackNumber=0;
 
@@ -230,6 +270,16 @@ void start_player(){
 
     
     
+
+    // start on the album's most recently played track (play_track resumes its position)
+    trackNumber = 0;
+    const char *resume_file = selected_album ? play_state_get_album_track(selected_album->id) : NULL;
+    for(int i = 0; resume_file != NULL && i < num_tracks; i++){
+        if(strcmp(tracks[i].file, resume_file) == 0){
+            trackNumber = i;
+            break;
+        }
+    }
 
     play_track();
 

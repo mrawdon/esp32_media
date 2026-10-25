@@ -105,6 +105,12 @@ typedef void (*audio_player_cb_t)(audio_player_cb_ctx_t *);
 esp_err_t audio_player_play(FILE *fp);
 
 /**
+ * @brief Same as audio_player_play() but starts decoding at a byte offset
+ *        into the file (mp3 only, ignored for other formats).
+ */
+esp_err_t audio_player_play_at(FILE *fp, long offset);
+
+/**
  * @brief Pause playback
  *
  * @return

@@ -56,6 +56,9 @@ typedef struct {
 
     // valid if type == AUDIO_PLAYER_EVENT_TYPE_PLAY
     FILE* fp;
+
+    // valid if type == AUDIO_PLAYER_EVENT_TYPE_PLAY: byte offset to start decoding from (mp3 only)
+    long offset;
 } audio_player_event_t;
 
 typedef enum {
@@ -234,7 +237,7 @@ static esp_err_t mono_to_stereo(uint32_t output_bits_per_sample, decode_data &ad
     return ESP_OK;
 }
 
-static esp_err_t aplay_file(audio_instance_t *i, FILE *fp)
+static esp_err_t aplay_file(audio_instance_t *i, FILE *fp, long offset)
 {
     LOGI_1("start to decode");
 
@@ -242,7 +245,7 @@ static esp_err_t aplay_file(audio_instance_t *i, FILE *fp)
     memset(&i2s_format, 0, sizeof(i2s_format));
 
     esp_err_t ret = ESP_OK;
-    audio_player_event_t audio_event = { .type = AUDIO_PLAYER_REQUEST_NONE, .fp = NULL };
+    audio_player_event_t audio_event = { .type = AUDIO_PLAYER_REQUEST_NONE, .fp = NULL, .offset = 0 };
 
     FILE_TYPE file_type = FILE_TYPE_UNKNOWN;
 
@@ -255,6 +258,11 @@ static esp_err_t aplay_file(audio_instance_t *i, FILE *fp)
         i->mp3_data.bytes_in_data_buf = 0;
         i->mp3_data.read_ptr = i->mp3_data.data_buf;
         i->mp3_data.eof_reached = false;
+
+        // start part way through the file; the decoder re-syncs on the next frame header
+        if(offset > 0) {
+            fseek(fp, offset, SEEK_SET);
+        }
     }
 #endif
 
@@ -452,7 +460,7 @@ static void audio_task(void *pvParam)
         }
 
         i->config.mute_fn(AUDIO_PLAYER_UNMUTE);
-        esp_err_t ret_val = aplay_file(i, audio_event.fp);
+        esp_err_t ret_val = aplay_file(i, audio_event.fp, audio_event.offset);
         if(ret_val != ESP_OK)
         {
             ESP_LOGE(TAG, "aplay_file() %d", ret_val);
@@ -479,28 +487,35 @@ static esp_err_t audio_send_event(audio_instance_t *i, audio_player_event_t even
 esp_err_t audio_player_play(FILE *fp)
 {
     LOGI_1("%s", __FUNCTION__);
-    audio_player_event_t event = { .type = AUDIO_PLAYER_REQUEST_PLAY, .fp = fp };
+    audio_player_event_t event = { .type = AUDIO_PLAYER_REQUEST_PLAY, .fp = fp, .offset = 0 };
+    return audio_send_event(&instance, event);
+}
+
+esp_err_t audio_player_play_at(FILE *fp, long offset)
+{
+    LOGI_1("%s", __FUNCTION__);
+    audio_player_event_t event = { .type = AUDIO_PLAYER_REQUEST_PLAY, .fp = fp, .offset = offset };
     return audio_send_event(&instance, event);
 }
 
 esp_err_t audio_player_pause(void)
 {
     LOGI_1("%s", __FUNCTION__);
-    audio_player_event_t event = { .type = AUDIO_PLAYER_REQUEST_PAUSE, .fp = NULL };
+    audio_player_event_t event = { .type = AUDIO_PLAYER_REQUEST_PAUSE, .fp = NULL, .offset = 0 };
     return audio_send_event(&instance, event);
 }
 
 esp_err_t audio_player_resume(void)
 {
     LOGI_1("%s", __FUNCTION__);
-    audio_player_event_t event = { .type = AUDIO_PLAYER_REQUEST_RESUME, .fp = NULL };
+    audio_player_event_t event = { .type = AUDIO_PLAYER_REQUEST_RESUME, .fp = NULL, .offset = 0 };
     return audio_send_event(&instance, event);
 }
 
 esp_err_t audio_player_stop(void)
 {
     LOGI_1("%s", __FUNCTION__);
-    audio_player_event_t event = { .type = AUDIO_PLAYER_REQUEST_STOP, .fp = NULL };
+    audio_player_event_t event = { .type = AUDIO_PLAYER_REQUEST_STOP, .fp = NULL, .offset = 0 };
     return audio_send_event(&instance, event);
 }
 
@@ -511,7 +526,7 @@ esp_err_t audio_player_stop(void)
 static esp_err_t _internal_audio_player_shutdown_thread(void)
 {
     LOGI_1("%s", __FUNCTION__);
-    audio_player_event_t event = { .type = AUDIO_PLAYER_REQUEST_SHUTDOWN_THREAD, .fp = NULL };
+    audio_player_event_t event = { .type = AUDIO_PLAYER_REQUEST_SHUTDOWN_THREAD, .fp = NULL, .offset = 0 };
     return audio_send_event(&instance, event);
 }
 

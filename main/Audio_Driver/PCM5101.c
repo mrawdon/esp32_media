@@ -157,15 +157,36 @@ void Audio_Init(void)
         return;
     }
 }
+// Size of a leading ID3v2 tag (0 if none), so seeking skips the tag and lands in audio data.
+static long id3v2_size(FILE *fp)
+{
+    uint8_t h[10];
+    long size = 0;
+    fseek(fp, 0, SEEK_SET);
+    if (fread(h, 1, sizeof(h), fp) == sizeof(h) && h[0] == 'I' && h[1] == 'D' && h[2] == '3') {
+        size = 10 + (((long)(h[6] & 0x7F) << 21) | ((long)(h[7] & 0x7F) << 14) |
+                     ((long)(h[8] & 0x7F) << 7) | (long)(h[9] & 0x7F));
+        if (h[5] & 0x10) {
+            size += 10;     // footer present
+        }
+    }
+    fseek(fp, 0, SEEK_SET);
+    return size;
+}
+
 void Play_Music(const char* directory, const char* fileName)
+{
+    Play_Music_At(directory, fileName, 0, 0);
+}
+
+void Play_Music_At(const char* directory, const char* fileName, uint32_t start_ms, uint32_t duration_ms)
 {  
     Music_pause();
-    const int maxPathLength = 153; 
-    char filePath[maxPathLength];
+    char filePath[300];
     if (strcmp(directory, "/") == 0) {                                               
-        snprintf(filePath, maxPathLength, "%s%s", directory, fileName);   
+        snprintf(filePath, sizeof(filePath), "%s%s", directory, fileName);   
     } else {                                                            
-        snprintf(filePath, maxPathLength, "%s/%s", directory, fileName);
+        snprintf(filePath, sizeof(filePath), "%s/%s", directory, fileName);
     }
     Music_File = Open_File(filePath);
     if (!Music_File) {
@@ -173,8 +194,21 @@ void Play_Music(const char* directory, const char* fileName)
         return;
     }
 
+    // Map the start time to a byte offset. Exact for constant bitrate files, close for VBR.
+    long offset = 0;
+    if (start_ms > 0 && duration_ms > 0 && start_ms < duration_ms) {
+        long audio_start = id3v2_size(Music_File);
+        fseek(Music_File, 0, SEEK_END);
+        long file_size = ftell(Music_File);
+        fseek(Music_File, 0, SEEK_SET);
+        if (file_size > audio_start) {
+            offset = audio_start + (long)(((uint64_t)(file_size - audio_start) * start_ms) / duration_ms);
+        }
+        ESP_LOGI(TAG, "Resuming %s at %lu ms (byte %ld of %ld)", fileName, (unsigned long)start_ms, offset, file_size);
+    }
+
     expected_event = AUDIO_PLAYER_CALLBACK_EVENT_PLAYING;
-    esp_err_t ret = audio_player_play(Music_File);
+    esp_err_t ret = audio_player_play_at(Music_File, offset);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Failed to play audio: %s", esp_err_to_name(ret));
         fclose(Music_File);
@@ -182,12 +216,10 @@ void Play_Music(const char* directory, const char* fileName)
     }
     if (xQueueReceive(event_queue, &event, pdMS_TO_TICKS(100)) != pdPASS) {
         ESP_LOGE(TAG, "Failed to receive playing event");
-        fclose(Music_File);
         return;
     }
     if (audio_player_get_state() != AUDIO_PLAYER_STATE_PLAYING) {
         ESP_LOGE(TAG, "Expected state to be PLAYING");
-        fclose(Music_File);
         return;
     }
 }

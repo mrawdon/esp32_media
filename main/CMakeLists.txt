@@ -20,6 +20,7 @@ idf_component_register(
                               "./ui/player_ui.c"
                               "./ui/image_resources.c"
                               "./helpers/csv.c"
+                              "./helpers/play_state.c"
                               "./ui_sl/src/screens/ui_Screen1.c"
                               "./ui_sl/src/ui.c"
                               "./ui_sl/src/components/ui_comp_hook.c"

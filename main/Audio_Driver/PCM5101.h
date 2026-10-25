@@ -45,6 +45,8 @@ extern bool Music_Next_Flag;
 extern uint8_t Volume;
 void Audio_Init(void);
 void Play_Music(const char* directory, const char* fileName);
+// Play starting at start_ms into a track of length duration_ms (0 = from the beginning)
+void Play_Music_At(const char* directory, const char* fileName, uint32_t start_ms, uint32_t duration_ms);
 void Music_resume(void);
 void Music_pause(void);
 
