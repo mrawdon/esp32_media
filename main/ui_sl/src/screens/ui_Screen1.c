@@ -187,8 +187,9 @@ lv_obj_set_style_border_width(ui_Panel_devider, 0, LV_PART_MAIN| LV_STATE_DEFAUL
 
 ui_volume_slider = lv_slider_create(ui_Screen1);
 lv_obj_set_align( ui_volume_slider, LV_ALIGN_CENTER );
-lv_obj_set_y( ui_volume_slider, 60 );
+lv_obj_set_y( ui_volume_slider, 70 );
 lv_obj_set_width(ui_volume_slider, 220);
+lv_obj_set_height(ui_volume_slider, 40);
 lv_slider_set_range(ui_volume_slider,0,80);
 
 
