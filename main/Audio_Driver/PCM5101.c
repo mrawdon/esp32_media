@@ -10,10 +10,15 @@ bool Music_Next_Flag = 0;
 // static esp_err_t bsp_i2s_write(void *audio_buffer, size_t len, size_t *bytes_written, uint32_t timeout_ms) {                     // I2S Write Init
 //     return i2s_channel_write(i2s_tx_chan, (char *)audio_buffer, len, bytes_written, timeout_ms);
 // }
+// The PCM5101 stays silent at low sample rates (e.g. 22.05 kHz) on this board,
+// so audio below 44.1 kHz is upsampled by repeating each frame `upsample_factor` times.
+static uint32_t upsample_factor = 1;
+static uint32_t frame_channels = 2;
+
 static esp_err_t bsp_i2s_write(void *audio_buffer, size_t len, size_t *bytes_written, uint32_t timeout_ms) {
     int16_t *samples = (int16_t *)audio_buffer;
     size_t sample_count = len / sizeof(int16_t);
-    
+
     // Calculate the volume scaling factor to convert the volume level from 0-100 to the 0.0-1.0 range
     float volume_factor = Volume / 100.0f;
 
@@ -22,12 +27,50 @@ static esp_err_t bsp_i2s_write(void *audio_buffer, size_t len, size_t *bytes_wri
         samples[i] = (int16_t)(samples[i] * volume_factor);
     }
 
-    return i2s_channel_write(i2s_tx_chan, (char *)audio_buffer, len, bytes_written, timeout_ms);
+    if (upsample_factor <= 1) {
+        return i2s_channel_write(i2s_tx_chan, (char *)audio_buffer, len, bytes_written, timeout_ms);
+    }
+
+    static int16_t out[1024];
+    const size_t ch = frame_channels;
+    const size_t frames = sample_count / ch;
+    const size_t frames_per_chunk = (sizeof(out) / sizeof(out[0])) / (ch * upsample_factor);
+    esp_err_t ret = ESP_OK;
+
+    for (size_t f = 0; f < frames && ret == ESP_OK; f += frames_per_chunk) {
+        size_t n = (frames - f < frames_per_chunk) ? (frames - f) : frames_per_chunk;
+        size_t o = 0;
+        for (size_t k = 0; k < n; k++) {
+            const int16_t *frame = &samples[(f + k) * ch];
+            for (uint32_t r = 0; r < upsample_factor; r++) {
+                for (size_t c = 0; c < ch; c++) {
+                    out[o++] = frame[c];
+                }
+            }
+        }
+        size_t written = 0;
+        ret = i2s_channel_write(i2s_tx_chan, (char *)out, o * sizeof(int16_t), &written, timeout_ms);
+    }
+
+    // report the caller's byte count so the player doesn't flag a short write
+    if (bytes_written) {
+        *bytes_written = (ret == ESP_OK) ? len : 0;
+    }
+    return ret;
 }
 static esp_err_t bsp_i2s_reconfig_clk(uint32_t rate, uint32_t bits_cfg, i2s_slot_mode_t ch) {                                   // I2S Init
-    esp_err_t ret = ESP_OK; 
+    esp_err_t ret = ESP_OK;
+
+    upsample_factor = 1;
+    if (bits_cfg == 16 && rate > 0 && rate < 44100) {
+        upsample_factor = (44100 + rate - 1) / rate;   // 22050->x2, 16000->x3, 11025->x4, 8000->x6
+    }
+    frame_channels = (ch == I2S_SLOT_MODE_MONO) ? 1 : 2;
+    ESP_LOGI(TAG, "source %lu Hz, upsample x%lu -> I2S %lu Hz",
+             (unsigned long)rate, (unsigned long)upsample_factor, (unsigned long)(rate * upsample_factor));
+
     i2s_std_config_t std_cfg = {
-        .clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(rate),
+        .clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(rate * upsample_factor),
         .slot_cfg = I2S_STD_PHILIP_SLOT_DEFAULT_CONFIG((i2s_data_bit_width_t)bits_cfg, ch),
         .gpio_cfg = BSP_I2S_GPIO_CFG,
     };

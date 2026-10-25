@@ -40,5 +40,6 @@
     "queue": "c",
     "stack": "c"
   },
-  "idf.currentSetup": "C:\\Users\\mrawd\\esp\\v5.5\\esp-idf"
+  "idf.currentSetup": "C:\\Users\\mrawd\\esp\\v5.5\\esp-idf",
+  "idf.port": "COM6"
 }
